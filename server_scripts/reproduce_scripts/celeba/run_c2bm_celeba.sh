@@ -36,13 +36,14 @@ nvidia-smi || true
 "$PYTHON_BIN" -c "import torch; print('torch=', torch.__version__, 'cuda=', torch.cuda.is_available())"
 "$PYTHON_BIN" -c "import pytorch_lightning, torchvision, hydra; print('deps_ok=1')"
 
-echo "Running C2BM CelebA reproduction (seeds 1-5)..."
+echo "Running original C2BM CelebA baseline (seed 1)..."
 "$PYTHON_BIN" main.py --config-name default --multirun \
     dataset=celeba model=c2bm seed=1 \
     dataset.batch_size=512 \
     dataset.load_embeddings=false \
     +dataset.load_graph=true +dataset.load_true_graph=false \
     +policy=nodes_true \
+    +dataset.num_workers=0 \
     model.hidden_size=64 model.concept_hidden_size=8 \
     model.concept_loss_weight=0.8 model.prop_type=equations \
     engine.optim_kwargs.lr=0.00075 engine.intervention_prob=0.8 \
